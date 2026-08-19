@@ -1,0 +1,136 @@
+{
+  "category": "拼图",
+  "budget_basis": "median_price",
+  "missing_tokens": ["", "未披露", "待核", "na", "n/a", "-", "无数据"],
+  "categories": ["否决项", "必选项", "重点项", "一般项", "选配项"],
+  "dimensions": [
+    {
+      "name": "材质安全无毒(儿童/环保)", "field": "safety", "tier": "否决项", "weight": 5, "veto": true, "type": "keyword",
+      "options": [
+        {"label": "环保/FSC/无毒安全认证", "score": 5, "patterns": [["环保"], ["无毒"], ["fsc"], ["认证"], ["安全"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "正版授权(IP版权)", "field": "licensed", "tier": "否决项", "weight": 5, "veto": true, "type": "keyword",
+      "options": [
+        {"label": "正版/官方授权", "score": 5, "patterns": [["正版"], ["授权"], ["ip"], ["版权"], ["官方"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "片数/难度匹配人群", "field": "pieces", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "明确标注片数且适配人群", "score": 5, "patterns": [["片"], ["块"], ["入门"], ["适配"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "尺寸适配摆放空间", "field": "size_fit", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "标注完成尺寸且适配空间", "score": 5, "patterns": [["cm"], ["尺寸"], ["适配"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "缺片赔付保障", "field": "missing_guar", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "缺片补发/赔付保障", "score": 5, "patterns": [["缺片"], ["赔付"], ["补发"], ["保障"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "图案主题契合兴趣", "field": "theme_fit", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "主题明确契合收礼人", "score": 5, "patterns": [["名画"], ["风景"], ["国风"], ["卡通"], ["主题"], ["图案"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "价格合理(性价比)", "field": "price_ok", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "性价比/平价", "score": 5, "patterns": [["性价比"], ["平价"], ["百元"], ["亲民"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "材质厚度/手感(加厚硬卡)", "field": "thickness", "tier": "重点项", "weight": 8, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "3mm加厚硬卡/木板", "score": 8, "patterns": [["3mm"], ["加厚"], ["厚卡"], ["2mm"], ["木板"]]},
+        {"label": "薄纸(约1.8mm)", "score": 3, "patterns": [["1.8mm"], ["薄"], ["普通纸"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "切工/咬合精度", "field": "cut", "tier": "重点项", "weight": 7, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "精密切割/高精度咬合", "score": 7, "patterns": [["精密切割"], ["咬合"], ["98"], ["专利"], ["高精度"]]},
+        {"label": "普通切割", "score": 4, "patterns": [["切割"], ["切工"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "品牌口碑", "field": "brand", "tier": "重点项", "weight": 7, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "国际/口碑品牌", "score": 7, "patterns": [["ravensburger"], ["德国"], ["gakken"], ["haba"], ["口碑"], ["品牌"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "印刷清晰度/不褪色", "field": "print", "tier": "重点项", "weight": 7, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "高清/哑光/UV/环保油墨", "score": 7, "patterns": [["高清"], ["哑光"], ["不褪色"], ["uv"], ["环保油墨"], ["印刷"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "适龄/内容合规", "field": "age_safe", "tier": "重点项", "weight": 6, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "适龄标注/儿童安全", "score": 6, "patterns": [["适龄"], ["儿童"], ["无毒"], ["安全"], ["3岁"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "收纳盒/完成参考图", "field": "storage", "tier": "一般项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "含收纳盒/参考图", "score": 5, "patterns": [["收纳"], ["参考图"], ["盒"], ["框"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "分装袋/分区", "field": "packing_bag", "tier": "一般项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "分装袋/分区包装", "score": 5, "patterns": [["分装"], ["分区"], ["袋"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "包装送礼感(礼盒)", "field": "gift_box", "tier": "一般项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "礼盒/送礼包装", "score": 5, "patterns": [["礼盒"], ["送礼"], ["包装"], ["烫金"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "框裱服务", "field": "framing", "tier": "选配项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "框裱/装框服务", "score": 5, "patterns": [["框裱"], ["装框"], ["框"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "限定/联名款", "field": "limited", "tier": "选配项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "限定/联名/艺术收藏", "score": 5, "patterns": [["限定"], ["联名"], ["收藏"], ["艺术"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "定制照片拼图", "field": "custom", "tier": "选配项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "定制照片/DIY", "score": 5, "patterns": [["定制"], ["照片"], ["diy"]]}
+      ],
+      "default_score": 0
+    }
+  ]
+}

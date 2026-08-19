@@ -1,0 +1,134 @@
+{
+  "category": "纯电家用车（15万级）",
+  "budget_basis": "median_price",
+  "missing_tokens": ["", "未披露", "待核", "na", "n/a", "-", "无数据"],
+  "categories": ["否决项", "必选项", "重点项", "一般项", "选配项"],
+  "dimensions": [
+    {
+      "name": "续航达标(≥300km)", "field": "range_ok", "tier": "否决项", "weight": 5, "veto": true, "type": "numeric",
+      "thresholds": [{"min": 300, "score": 5}],
+      "default_score": 0
+    },
+    {
+      "name": "预算达标(≤16万)", "field": "budget_ok", "tier": "否决项", "weight": 5, "veto": true, "type": "numeric",
+      "thresholds": [{"min": 160000, "score": 0}, {"min": 0, "score": 5}],
+      "default_score": 0
+    },
+    {
+      "name": "五座(家庭3-4人)", "field": "seats5", "tier": "否决项", "weight": 3, "veto": true, "type": "keyword",
+      "options": [
+        {"label": "5座", "score": 3, "patterns": [["5座"]]},
+        {"label": "非5座", "score": 0, "patterns": [["7座"], ["4座"], ["2座"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "家充适配(支持慢充)", "field": "homecharge", "tier": "必选项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "支持家充/充电桩", "score": 4, "patterns": [["家充"], ["慢充"], ["充电桩"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "家庭空间(轴距/后排/装载)", "field": "space_family", "tier": "必选项", "weight": 8, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "宽敞(后排纯平/大空间/得房率/轴距)", "score": 8, "patterns": [["后排纯平"], ["大空间"], ["得房率"], ["轴距"]]},
+        {"label": "一般", "score": 5, "patterns": [["够用"]]},
+        {"label": "偏小", "score": 2, "patterns": [["偏小"], ["局促"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "电池安全(刀片/神盾/认证)", "field": "battery_safe", "tier": "必选项", "weight": 6, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "安全认证", "score": 6, "patterns": [["刀片电池"], ["神盾短刀"], ["针刺"], ["双五星"], ["安全"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "静音隔音(噪音敏感·重点)", "field": "quiet", "tier": "重点项", "weight": 16, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "优(双层夹胶玻璃/高速隔音好)", "score": 16, "patterns": [["双层夹胶玻璃"], ["静谧性优"], ["高速隔音好"]]},
+        {"label": "中低速好、高速一般", "score": 11, "patterns": [["中低速", "静谧"], ["高速一般"]]},
+        {"label": "高速噪音明显", "score": 7, "patterns": [["高速噪音明显"], ["风噪胎噪明显"], ["风噪胎噪"], ["非双层夹胶"], ["隔音一般"]]},
+        {"label": "差(后排/整体隔音拉胯)", "score": 3, "patterns": [["后排隔音差"], ["隔音拉胯"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "续航扎实(达成率)", "field": "range_real", "tier": "重点项", "weight": 10, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "扎实(达成率高/表显实在)", "score": 10, "patterns": [["续航扎实"], ["达成率高"], ["1:1"], ["表显实在"]]},
+        {"label": "一般(真续航但波动)", "score": 7, "patterns": [["常规"], ["真续航"], ["达成率"]]},
+        {"label": "衰减大(冬季折损明显)", "score": 4, "patterns": [["冬季衰减大"], ["冬季折损"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "底盘滤震舒适", "field": "ride_comfort", "tier": "重点项", "weight": 9, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "好(云辇/后多连杆/滤震好)", "score": 9, "patterns": [["云辇"], ["后多连杆"], ["滤震好"], ["滤震舒适"]]},
+        {"label": "舒适偏软(后四连杆)", "score": 7, "patterns": [["偏软"], ["舒适"], ["后四连杆"]]},
+        {"label": "偏硬(扭力梁/颠簸)", "score": 4, "patterns": [["偏硬"], ["扭力梁"], ["颠簸"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "空间舒适(后排头部/后备箱)", "field": "space_comfort", "tier": "重点项", "weight": 8, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "宽敞(后备箱大/后排宽敞/腿部宽裕)", "score": 8, "patterns": [["后备箱大"], ["后排宽敞"], ["空间越级"], ["得房率"], ["腿部宽裕"]]},
+        {"label": "一般", "score": 5, "patterns": [["常规"], ["够用"], ["430L"]]},
+        {"label": "局促(头部/后排局促)", "score": 3, "patterns": [["头部局促"], ["后排局促"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "快充速度", "field": "charge_speed", "tier": "重点项", "weight": 7, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "极快(800V闪充/5分钟补能)", "score": 7, "patterns": [["800V"], ["闪充"], ["5分钟"]]},
+        {"label": "快(20-30分钟)", "score": 5, "patterns": [["快充20"], ["快充30"], ["20分钟"], ["30分钟"]]},
+        {"label": "慢(30分以上)", "score": 3, "patterns": [["快充较慢"], ["半小时"], ["30分以上"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "智能座舱/车机", "field": "infotain", "tier": "一般项", "weight": 6, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "好(DiLink/Flyme/流畅)", "score": 6, "patterns": [["DiLink"], ["Flyme"], ["车机流畅"]]},
+        {"label": "一般(GKUI/常规)", "score": 4, "patterns": [["GKUI"], ["常规车机"], ["基础"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "舒适配置(座椅加热通风等)", "field": "config_rich", "tier": "一般项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "丰富(通风加热/配置丰富)", "score": 5, "patterns": [["通风加热"], ["座椅加热"], ["配置丰富"]]},
+        {"label": "基础", "score": 3, "patterns": [["基础配置"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "质保/售后(三电)", "field": "warranty", "tier": "一般项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "终身/长质保", "score": 4, "patterns": [["三电终身质保"], ["终身质保"], ["三电质保"]]},
+        {"label": "常规", "score": 2, "patterns": [["质保"], ["六年"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "外放电(V2L/露营)", "field": "v2l", "tier": "选配项", "weight": 2, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "支持外放电", "score": 2, "patterns": [["外放电"], ["V2L"], ["VTOL"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "智驾(NOA/高阶)", "field": "adas", "tier": "选配项", "weight": 2, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "高阶(NOA/激光雷达/千里浩瀚)", "score": 2, "patterns": [["NOA"], ["激光雷达"], ["高阶智驾"], ["千里浩瀚"]]},
+        {"label": "基础L2", "score": 1, "patterns": [["L2"], ["辅助驾驶"]]}
+      ],
+      "default_score": 0
+    }
+  ]
+}

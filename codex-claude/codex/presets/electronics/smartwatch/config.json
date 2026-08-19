@@ -1,0 +1,141 @@
+{
+  "category": "智能手表",
+  "budget_basis": "median_price",
+  "missing_tokens": ["", "未披露", "待核", "na", "n/a", "-", "无数据"],
+  "categories": ["否决项", "必选项", "重点项", "一般项", "选配项"],
+  "dimensions": [
+    {
+      "name": "电池/电气安全认证", "field": "safety_cert", "tier": "否决项", "weight": 5, "veto": true, "type": "keyword",
+      "options": [
+        {"label": "UN38.3/3C/CE/FCC 等认证", "score": 5, "patterns": [["un38.3"], ["3c"], ["ce"], ["fcc"], ["认证"], ["无线电"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "基础防水(日常防泼水)", "field": "waterproof", "tier": "否决项", "weight": 5, "veto": true, "type": "keyword",
+      "options": [
+        {"label": "IP68/IP67/5ATM 等防水", "score": 5, "patterns": [["ip68"], ["ip67"], ["5atm"], ["atm"], ["防水"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "续航达标(天数)", "field": "battery", "tier": "必选项", "weight": 5, "veto": false, "type": "numeric",
+      "thresholds": [{"min": 7, "score": 5}, {"min": 3, "score": 3}, {"min": 1, "score": 1}, {"min": 0, "score": 0}]
+    },
+    {
+      "name": "系统兼容(主流手机)", "field": "compat", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "支持 iOS/安卓/鸿蒙 等主流系统", "score": 5, "patterns": [["双系统"], ["ios"], ["安卓"], ["鸿蒙"], ["兼容"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "基础健康监测(心率/血氧/睡眠)", "field": "health_basic", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "具备心率/血氧/睡眠监测", "score": 5, "patterns": [["心率"], ["血氧"], ["睡眠"], ["监测"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "屏幕材质(AMOLED)", "field": "display", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "AMOLED/OLED 屏", "score": 5, "patterns": [["amoled"], ["oled"], ["视网膜"]]},
+        {"label": "LCD 屏", "score": 2, "patterns": [["lcd"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "轻量佩戴(表带可调/≤50g)", "field": "comfort", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "轻量/医用硅胶/可调", "score": 5, "patterns": [["可调"], ["轻量"], ["≤50g"], ["50g"], ["医用"], ["硅胶"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "健康精度(ECG/血压/临床认证)", "field": "health_precision", "tier": "重点项", "weight": 8, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "ECG/血压/II类临床认证", "score": 8, "patterns": [["ecg"], ["心电"], ["血压"], ["ii类"], ["临床"], ["药监局"], ["nmpa"]]},
+        {"label": "仅基础心率/血氧", "score": 4, "patterns": [["血氧"], ["心率"], ["监测"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "GPS 精度与独立性", "field": "gps", "tier": "重点项", "weight": 7, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "双频/独立/高精度 GNSS", "score": 7, "patterns": [["双频"], ["独立"], ["gnss"], ["五星"], ["精准"]]},
+        {"label": "基础 GPS/定位", "score": 4, "patterns": [["gps"], ["定位"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "屏幕亮度(峰值nits)", "field": "brightness", "tier": "重点项", "weight": 6, "veto": false, "type": "numeric",
+      "thresholds": [{"min": 2000, "score": 6}, {"min": 1000, "score": 4}, {"min": 0, "score": 0}]
+    },
+    {
+      "name": "运动模式丰富度(种数)", "field": "sports", "tier": "重点项", "weight": 7, "veto": false, "type": "numeric",
+      "thresholds": [{"min": 150, "score": 7}, {"min": 100, "score": 5}, {"min": 50, "score": 3}, {"min": 0, "score": 0}]
+    },
+    {
+      "name": "eSIM 独立通话", "field": "esim", "tier": "重点项", "weight": 7, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "eSIM/蜂窝/LTE 独立通话", "score": 7, "patterns": [["esim"], ["独立通话"], ["蜂窝"], ["lte"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "表镜材质(蓝宝石/玻璃)", "field": "glass", "tier": "一般项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "蓝宝石镜面", "score": 4, "patterns": [["蓝宝石"], ["sapphire"]]},
+        {"label": "强化玻璃", "score": 3, "patterns": [["玻璃"], ["强化"]]}
+      ],
+      "default_score": 2
+    },
+    {
+      "name": "表带材质/可换", "field": "strap", "tier": "一般项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "可换/快拆/优质材质", "score": 4, "patterns": [["可换"], ["快拆"], ["硅胶"], ["金属"], ["牛皮"], ["尼龙"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "充电便利", "field": "charging", "tier": "一般项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "无线/磁吸/快充", "score": 4, "patterns": [["无线"], ["快充"], ["磁吸"]]},
+        {"label": "有线充电", "score": 2, "patterns": [["有线"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "应用生态", "field": "app_eco", "tier": "一般项", "weight": 3, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "丰富应用/生态联动", "score": 3, "patterns": [["应用"], ["生态"], ["微信"], ["app"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "高阶健康(体温/体脂/血糖趋势)", "field": "adv_health", "tier": "选配项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "体温/体脂/血糖趋势", "score": 4, "patterns": [["体温"], ["体脂"], ["血糖"], ["趋势"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "NFC 支付", "field": "nfc", "tier": "选配项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "NFC/闪付/门禁支付", "score": 4, "patterns": [["nfc"], ["支付"], ["闪付"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "离线音乐/存储", "field": "offline", "tier": "选配项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "本地音乐/存储", "score": 4, "patterns": [["音乐"], ["存储"], ["离线"], ["空间"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "系统支持年限", "field": "os_support", "tier": "选配项", "weight": 3, "veto": false, "type": "numeric",
+      "thresholds": [{"min": 3, "score": 3}, {"min": 2, "score": 2}, {"min": 0, "score": 0}]
+    }
+  ]
+}

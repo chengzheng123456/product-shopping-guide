@@ -1,0 +1,156 @@
+{
+  "category": "篮球鞋",
+  "budget_basis": "median_price",
+  "missing_tokens": ["", "未披露", "待核", "na", "n/a", "-", "无数据"],
+  "categories": ["否决项", "必选项", "重点项", "一般项", "选配项"],
+  "dimensions": [
+    {
+      "name": "正品验真保障", "field": "authentic", "tier": "否决项", "weight": 5, "veto": true, "type": "keyword",
+      "options": [
+        {"label": "正品·官方旗舰/可验真", "score": 5, "patterns": [["正品"], ["官方"], ["旗舰"], ["得物"], ["防伪"], ["专柜"]]},
+        {"label": "假货/仿品/无法验真", "score": 0, "patterns": [["假"], ["仿"], ["无法验真"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "足部保护结构(抗扭/防崴脚)", "field": "protect_struct", "tier": "否决项", "weight": 5, "veto": true, "type": "keyword",
+      "options": [
+        {"label": "有明确抗扭/防侧翻/稳定结构", "score": 5, "patterns": [["抗扭"], ["防侧翻"], ["稳定片"], ["tpu"], ["碳板"], ["港宝"], ["支撑强"], ["加固"]]},
+        {"label": "结构隐患/易崴脚/无保护", "score": 0, "patterns": [["易崴脚"], ["结构隐患"], ["无保护"], ["无抗扭"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "中底缓震配置", "field": "cushion_base", "tier": "必选项", "weight": 6, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "有缓震中底材料", "score": 6, "patterns": [["䨻"], ["氮"], ["zoom"], ["态极"], ["boost"], ["lightfoam"], ["魔弹"], ["闪能"], ["缓震"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "鞋面包裹", "field": "wrap", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "包裹紧致/内靴/飞线", "score": 5, "patterns": [["包裹"], ["内靴"], ["飞线"], ["锁紧"], ["贴合"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "足弓支撑", "field": "arch_support", "tier": "必选项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "足弓支撑/承托", "score": 4, "patterns": [["足弓"], ["承托"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "抗扭转结构", "field": "anti_torsion", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "抗扭转配置", "score": 5, "patterns": [["抗扭"], ["抗扭转"], ["tpu"], ["碳板"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "缓震性能(锋线核心)", "field": "cushion_perf", "tier": "重点项", "weight": 12, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "缓震强/大体重友好/落地保护", "score": 12, "patterns": [["强"], ["大体重"], ["落地保护"], ["氮80"], ["全掌zoom"], ["䨻"], ["梯度缓震"]]},
+        {"label": "缓震一般/中规中矩", "score": 6, "patterns": [["一般"], ["中等"], ["适合65"], ["适合轻"]]},
+        {"label": "偏硬/大体重不适合", "score": 3, "patterns": [["偏硬"], ["硬"], ["大体重不适合"], ["极限不高"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "宽脚友好度", "field": "width_friendly", "tier": "重点项", "weight": 10, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "宽楦/加宽/亚洲脚型/前掌宽敞", "score": 10, "patterns": [["宽楦"], ["加宽"], ["亚洲"], ["前掌宽敞"], ["110mm"], ["宽脚友好"], ["不挤脚"], ["空间充足"]]},
+        {"label": "一般/需大半码", "score": 5, "patterns": [["一般"], ["大半码"], ["需"]]},
+        {"label": "窄楦/宽脚劝退", "score": 0, "patterns": [["窄"], ["劝退"], ["挤脚"], ["压脚背"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "大底耐磨(室外)", "field": "wear_outdoor", "tier": "重点项", "weight": 9, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "耐磨强/室外水泥地实测", "score": 9, "patterns": [["耐磨"], ["水泥地"], ["ltr"], ["xdr"], ["80场"], ["外场"]]},
+        {"label": "耐磨一般", "score": 5, "patterns": [["一般"], ["中等"]]},
+        {"label": "偏室内/易磨损", "score": 3, "patterns": [["偏室内"], ["易磨损"], ["室内"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "抓地力(室内外)", "field": "grip", "tier": "重点项", "weight": 8, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "抓地优秀/多场地不打滑", "score": 8, "patterns": [["抓地优秀"], ["不打滑"], ["稳定"], ["吱吱响"]]},
+        {"label": "抓地一般", "score": 4, "patterns": [["一般"]]},
+        {"label": "微湿打滑/侧滑", "score": 3, "patterns": [["打滑"], ["侧滑"], ["微湿"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "抗侧翻稳定", "field": "lateral_stable", "tier": "重点项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "侧向支撑强/防侧翻好", "score": 5, "patterns": [["侧向支撑"], ["防侧翻"], ["稳定"], ["支撑强"], ["加固"]]},
+        {"label": "一般", "score": 3, "patterns": [["一般"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "透气性", "field": "breathable", "tier": "一般项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "透气好", "score": 4, "patterns": [["透气"]]},
+        {"label": "一般/偏闷", "score": 2, "patterns": [["闷"], ["一般"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "重量控制", "field": "light", "tier": "一般项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "轻量(<420g)", "score": 4, "patterns": [["轻量"], ["350"], ["轻"]]},
+        {"label": "中等", "score": 2, "patterns": [["中等"], ["一般"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "颜值配色", "field": "looks", "tier": "一般项", "weight": 3, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "颜值高/配色多", "score": 3, "patterns": [["颜值"], ["配色"], ["好看"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "品牌售后/质保", "field": "service", "tier": "一般项", "weight": 3, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "官方质保/旗舰店/可退换", "score": 3, "patterns": [["旗舰"], ["质保"], ["退换"], ["官方"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "高/中帮脚踝保护", "field": "high_top", "tier": "选配项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "高/中帮保护", "score": 4, "patterns": [["高帮"], ["中帮"], ["脚踝保护"]]},
+        {"label": "低帮", "score": 0, "patterns": [["低帮"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "碳板/旗舰中底", "field": "carbon", "tier": "选配项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "碳板/异形碳板/旗舰中底", "score": 4, "patterns": [["碳板"], ["异形碳板"], ["旗舰中底"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "价格合适(预算内)", "field": "price_ok", "tier": "选配项", "weight": 2, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "预算内(500-1000)", "score": 2, "patterns": [["预算内"], ["内"]]},
+        {"label": "超预算", "score": 0, "patterns": [["超"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "可换鞋垫/配件", "field": "insole", "tier": "选配项", "weight": 2, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "可换鞋垫/配件", "score": 2, "patterns": [["可换"], ["鞋垫"], ["配件"]]}
+      ],
+      "default_score": 0
+    }
+  ]
+}

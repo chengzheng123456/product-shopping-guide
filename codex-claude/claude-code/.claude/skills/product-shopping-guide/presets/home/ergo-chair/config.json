@@ -1,0 +1,154 @@
+{
+  "category": "人体工学椅",
+  "budget_basis": "median_price",
+  "missing_tokens": ["", "未披露", "待核", "na", "n/a", "-", "无数据"],
+  "categories": ["否决项", "必选项", "重点项", "一般项", "选配项"],
+  "dimensions": [
+    {
+      "name": "气压棒安全认证", "field": "gas_cert", "tier": "否决项", "weight": 6, "veto": true, "type": "keyword",
+      "options": [
+        {"label": "SGS/TÜV/BIFMA + Class3/4", "score": 6,
+         "patterns": [["sgs"], ["tuv"], ["bifma"], ["class 3"], ["class3"], ["class 4"], ["class4"]]},
+        {"label": "无认证/不达标", "score": 0, "patterns": [["无认证"], ["不达标"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "防爆底盘/防爆钢板", "field": "anti_explosion", "tier": "否决项", "weight": 4, "veto": true, "type": "keyword",
+      "options": [
+        {"label": "BIFMA/防爆/钢板/认证", "score": 4, "patterns": [["bifma"], ["防爆"], ["钢板"], ["认证"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "腰托(独立/固定护腰)", "field": "lumbar_basic", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "有腰托/护腰/支撑", "score": 5, "patterns": [["腰"], ["护腰"], ["支撑"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "座高可调且行程覆盖身高", "field": "height_adj", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "可调/覆盖38-52cm", "score": 5, "patterns": [["可调"], ["38"], ["52"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "网布透气椅背", "field": "back", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "网布透气", "score": 5, "patterns": [["网布"], ["网"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "承重上限达标", "field": "capacity", "tier": "必选项", "weight": 5, "veto": false, "type": "numeric",
+      "thresholds": [{"min": 120, "score": 5}, {"min": 0, "score": 0}]
+    },
+    {
+      "name": "PU静音脚轮", "field": "caster", "tier": "必选项", "weight": 5, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "PU/聚氨酯/静音轮", "score": 5, "patterns": [["pu"], ["聚氨酯"], ["静音"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "腰托双向可调(上下+前后)", "field": "lumbar_adjust", "tier": "重点项", "weight": 8, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "上下+前后 / 动态追腰", "score": 8,
+         "patterns": [["上下", "前后"], ["动态"], ["自适应"], ["追腰"]]},
+        {"label": "上下/前后/可调", "score": 4, "patterns": [["上下"], ["前后"], ["可调"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "头枕多维可调(高/角/前后)", "field": "headrest", "tier": "重点项", "weight": 7, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "3D/前后可调", "score": 7, "patterns": [["3d"], ["三维"], ["前后"]]},
+        {"label": "2D/基础可调", "score": 4, "patterns": [["2d"], ["上下"], ["升降"], ["角度"], ["可调"], ["旋转"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "扶手多向调节(3D/4D·可收)", "field": "armrest", "tier": "重点项", "weight": 8, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "4D/5D/6D/8D", "score": 8, "patterns": [["4d"], ["5d"], ["6d"], ["8d"]]},
+        {"label": "3D", "score": 5, "patterns": [["3d"]]},
+        {"label": "2D", "score": 3, "patterns": [["2d"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "坐深可调", "field": "seat_depth", "tier": "重点项", "weight": 6, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "可调/滑动/5cm", "score": 6, "patterns": [["可调"], ["滑动"], ["5cm"], ["调节"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "倾仰机构(多档锁定+张力)", "field": "recline", "tier": "重点项", "weight": 6, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "张力/阻尼 + 锁定", "score": 6,
+         "patterns": [["张力", "锁定"], ["张力", "档"], ["阻尼", "锁定"], ["阻尼", "档"]]},
+        {"label": "多档锁定", "score": 4, "patterns": [["锁定"], ["档"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "整体尺寸与空间适配", "field": "size_ok", "tier": "一般项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "适配/覆盖体型", "score": 4, "patterns": [["是"], ["适配"], ["覆盖"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "坐垫材质与瀑布式前沿", "field": "cushion", "tier": "一般项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "网布+瀑布前沿", "score": 4, "patterns": [["网布", "瀑布"]]},
+        {"label": "网布坐垫", "score": 3, "patterns": [["网布"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "易清洁与可换件", "field": "replaceable", "tier": "一般项", "weight": 3, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "可换件设计", "score": 3, "patterns": [["可"], ["换"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "材质耐用与防锈", "field": "material", "tier": "一般项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "铝合金", "score": 4, "patterns": [["铝"]]},
+        {"label": "钢制", "score": 3, "patterns": [["钢"]]}
+      ],
+      "default_score": 2
+    },
+    {
+      "name": "联动扶手/动态自适应腰托", "field": "dynamic", "tier": "选配项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "动态/联动/自适应", "score": 4, "patterns": [["动态"], ["联动"], ["自适应"], ["追腰"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "环保认证", "field": "eco", "tier": "选配项", "weight": 3, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "环保/Greenguard/OEKO", "score": 3, "patterns": [["环保"], ["greenguard"], ["oeko"]]}
+      ],
+      "default_score": 0
+    },
+    {
+      "name": "长保修与售后", "field": "warranty", "tier": "选配项", "weight": 4, "veto": false, "type": "numeric",
+      "thresholds": [{"min": 5, "score": 4}, {"min": 3, "score": 2}, {"min": 0, "score": 0}]
+    },
+    {
+      "name": "组装便利与说明书", "field": "assembly", "tier": "选配项", "weight": 4, "veto": false, "type": "keyword",
+      "options": [
+        {"label": "易/简单组装", "score": 4, "patterns": [["易"], ["简单"]]},
+        {"label": "中等组装", "score": 2, "patterns": [["中"], ["一般"]]}
+      ],
+      "default_score": 0
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>__TITLE__ · 选购打分器</title>
+<style>
+:root{
+  --bg:#f7f8fa; --card:#ffffff; --line:#e3e6ea; --text:#1f2329; --muted:#6b7280;
+  --accent:#2f6df0; --ok:#1a7f37; --warn:#b58105; --bad:#c0392b;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--text);padding:18px}
+h1{font-size:20px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.toolbar{display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:14px;cursor:pointer}
+button.ghost{background:#eef1f5;color:var(--text)}
+.wrap{overflow:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{border-collapse:collapse;font-size:13px;min-width:100%}
+th,td{border:1px solid var(--line);padding:6px 8px;white-space:nowrap;text-align:center}
+th{background:#f0f3f7;position:sticky;top:0}
+td.name{text-align:left;min-width:140px}
+input[type=text],input[type=number]{width:120px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;font-size:13px}
+select{padding:4px 6px;border:1px solid var(--line);border-radius:6px;font-size:13px;max-width:170px}
+.col-score{background:#fafbfc;font-weight:600}
+.rankwrap{margin-top:18px}
+.rankwrap table{min-width:auto}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.tag.ok{background:#e7f6ec;color:var(--ok)}
+.tag.warn{background:#fbf2dc;color:var(--warn)}
+.tag.bad{background:#fbe7e4;color:var(--bad)}
+.legend{font-size:12px;color:var(--muted);margin-top:10px;line-height:1.6}
+</style>
+</head>
+<body>
+<h1>__TITLE__ · 选购打分器</h1>
+<div class="sub">逐项勾选 / 填写候选参数，系统实时算分与排名。未披露项选「— 未披露 —」不影响判定，仅不计入得分率。</div>
+<div class="toolbar">
+  <button id="addBtn">+ 添加候选</button>
+  <button id="recalcBtn" class="ghost">重新计算排名</button>
+  <span id="budgetInfo" class="sub"></span>
+</div>
+<div class="wrap"><div id="grid"></div></div>
+<div class="rankwrap"><div id="rankTable"></div></div>
+<div class="legend" id="legend"></div>
+<script>
+const CONFIG = __CONFIG_JSON__;
+const SAMPLE = __SAMPLE_JSON__;
+__ENGINE_JS__
+</script>
+</body>
+</html>
